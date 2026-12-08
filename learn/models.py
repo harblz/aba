@@ -1,8 +1,6 @@
 from typing import Any
 
 from django.db import models
-from django.contrib.auth.models import User
-
 from django_ckeditor_5.fields import CKEditor5Field
 
 
@@ -64,7 +62,7 @@ class ContentArea(models.Model):
                 self.slug = f"{self.license.code}-{self.section}-{self.letter}"
             else:
                 self.slug = f"{self.license.code}-{self.letter}"
-        super(ContentArea, self).save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
 
 class Task(models.Model):
@@ -97,7 +95,7 @@ class Task(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = f"{self.license.code}-{self.area.letter}-{self.task}"
-        super(Task, self).save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
 
 class Lesson(models.Model):
@@ -119,4 +117,4 @@ class Lesson(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = f"{self.course.code}-{self.area.letter}-{self.page}"
-        return super(Lesson, self).save(*args, **kwargs)
+        return super().save(*args, **kwargs)

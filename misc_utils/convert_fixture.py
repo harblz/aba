@@ -1,7 +1,7 @@
 import json
-from django.conf import settings
-import django
 
+import django
+from django.conf import settings
 
 settings.configure(
     DEBUG=True,

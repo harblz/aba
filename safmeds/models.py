@@ -9,9 +9,9 @@ class Card(models.Model):
     front = models.CharField(max_length=100)
 
     class Meta:
-        constraints = [
-            models.UniqueConstraint(fields=["back", "front"], name="unique_cards")
-        ]
+        constraints = (
+            models.UniqueConstraint(fields=("back", "front"), name="unique_cards"),
+        )
 
     def __str__(self):
         return self.back
@@ -29,13 +29,13 @@ class Deck(models.Model):
     def save(self, *args, **kwargs):
         if not self.slug and self._state.adding:
             self.slug = slugify(self.name)
-            super(Deck, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
         else:
-            super(Deck, self).save(*args, **kwargs)
+            super().save(*args, **kwargs)
 
 
 class Result(models.Model):
-    user = models.OneToOneField("auth.User", on_delete=models.CASCADE)
+    user = models.ForeignKey("auth.User", on_delete=models.CASCADE)
     datetime = models.DateTimeField(auto_now_add=True)
     deck = models.ForeignKey(Deck, on_delete=models.CASCADE)
     correct = models.IntegerField(default=0)

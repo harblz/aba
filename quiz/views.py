@@ -1,15 +1,15 @@
 import random
-from typing import Type
 
 from django.db.models import F
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.template.response import TemplateResponse
 from django.utils.safestring import mark_safe
-from django_htmx.http import retarget, trigger_client_event, reswap
+from django_htmx.http import reswap, retarget, trigger_client_event
 
 from core.decorators import htmx_required
 from learn.models import Course
+
 from .forms import TakeQuizForm
 from .models import *
 
@@ -40,7 +40,7 @@ def show_quiz(request, code, number) -> HttpResponse:
     )
 
 
-def _get_questions(slug) -> list | Type[Exception]:
+def _get_questions(slug) -> list | type[Exception]:
     quiz = Quiz.objects.select_related().get(slug=slug)
     questions = []
     areas = []
@@ -116,9 +116,9 @@ def _next_question(request, **kwargs) -> HttpResponse:
         choices = [(True, "True"), (False, "False")]
     form = TakeQuizForm(choices=choices)
     action = None
-    if not (_next := str(index + 1)) in progress.key.keys():
+    if not (_next := str(index + 1)) in progress.key:
         action = "end"
-    elif _next in progress.key.keys():
+    elif _next in progress.key:
         action = "check"
     context = {
         "form": form,
@@ -138,15 +138,13 @@ def _next_question(request, **kwargs) -> HttpResponse:
 
 @htmx_required
 def _start(request, code, number):
-    quiz = quiz = get_object_or_404(Quiz, course=code, number=number)
+    quiz = get_object_or_404(Quiz, course=code, number=number)
     if (response := _check_progress(request, code, number)) is None or bool(
         request.GET.get("confirm")
     ):
         timed = False
         time = None
         questions = _get_questions(quiz.slug)
-        random.shuffle(questions)
-        questions = tuple(questions)
         data = {}
         count = 0
         for index, question in enumerate(questions):
@@ -241,9 +239,13 @@ def _check_answer(request):
     question = BaseQuestion.objects.get(pk=qid["question"])
     question.attempts += 1
     if (qtype := question.get_type()) == "multiplechoicequestion":
-        MultipleChoiceAnswer.objects.filter(id=qid["user_choice"]).update(picked=F("picked") + 1)
+        MultipleChoiceAnswer.objects.filter(id=qid["user_choice"]).update(
+            picked=F("picked") + 1
+        )
     elif qtype == "truefalsequestion":
-        TrueFalseQuestion.objects.filter(id=qid["question"]).update(accuracy=F("accuracy") + 1)
+        TrueFalseQuestion.objects.filter(id=qid["question"]).update(
+            accuracy=F("accuracy") + 1
+        )
     # Needs logic to highlight the selected answer in green client side
     if str(request.POST.get("answer")) == str(qid["correct"]):
         _save_progress(request)
@@ -269,9 +271,9 @@ def _grade_quiz(request):
     total_q = 0
     total_q = progress.index
     n_correct = 0
-    for key, value in quiz.items():
-        correct = value["correct"]
-        answer = value["user_choice"]
+    for key, value in quiz.values():
+        correct = str(value["correct"])
+        answer = str(value["user_choice"])
         if correct == answer:
             n_correct += 1
     percent = (n_correct / total_q) * 100

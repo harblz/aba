@@ -77,7 +77,7 @@ Alpine.store("cardData", {
   init() {
     if (document.getElementById("card-data")) {
       this.deck = JSON.parse(
-        JSON.parse(document.getElementById("card-data").textContent)
+        document.getElementById("card-data").textContent
       );
       this.current = 1;
       this.total = this.deck.length;
@@ -119,15 +119,7 @@ Alpine.data("card", () => ({
   front: "",
   back: "",
   init() {
-    if (this.$data.skipInit === true) {
-      return;
-    } else {
-      this.button = this.$data("showButton");
-      this.id = this.cardData.id;
-      this.index = this.cardData.current;
-      this.front = this.cardData.front;
-      this.back = this.cardData.back;
-    }
+
   },
   cardid(ogid){
     return ogid || this.id;

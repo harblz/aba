@@ -1,12 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, render, Http404
+from django.shortcuts import get_object_or_404, render
 from django.template.response import TemplateResponse
 from django.views.generic import ListView
 
 from core.decorators import htmx_required
 from quiz.models import Quiz
-from .models import Course, Lesson, Task, ContentArea
+
+from .models import ContentArea, Course, Lesson, Task
 
 
 def courses(request, code):

@@ -1,15 +1,15 @@
-from django.db import models
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.postgres.fields import ArrayField
-from django.urls import reverse
-from django_ckeditor_5.fields import CKEditor5Field
 from django.core.exceptions import ObjectDoesNotExist
-from django.conf import settings
+from django.db import models
+from django.db.models import F
 from django.shortcuts import get_object_or_404
 from django.template.response import TemplateResponse
-from django.db.models import F
-from django_htmx.http import retarget, reswap, trigger_client_event
-from django_htmx.middleware import HtmxDetails
+from django.urls import reverse
+from django_ckeditor_5.fields import CKEditor5Field
+from django_htmx.http import reswap, retarget, trigger_client_event
+
 from .decorators import htmx_required
 
 
@@ -47,7 +47,7 @@ class Page(models.Model):
         return self.title
 
     def save(self, *args, **kwargs):
-        super(Page, self).save(*args, **kwargs)
+        super().save(*args, **kwargs)
         if self.nav:
             NavLink.objects.update_or_create(page=self, create_defaults={"root": False})
         elif not self.nav:

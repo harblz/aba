@@ -2,14 +2,15 @@ from allauth.account.signals import email_confirmed
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.dispatch import receiver
-from django.http import HttpResponse
-from django.shortcuts import render, redirect
+from django.http.response import HttpResponseForbidden
+from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import FormView
 
 from core.models import Profile, SupportTicket
 from quiz.models import Result as QResult
 from safmeds.models import Result as SResult
-from .forms import SupportTicketForm, UserUpdateForm, SupportResponseForm
+
+from .forms import SupportResponseForm, SupportTicketForm, UserUpdateForm
 
 
 @receiver(email_confirmed)
@@ -75,30 +76,32 @@ def thanks(request):
 
 @login_required()
 def view_support_ticket(request, pk):
-    ticket = SupportTicket.objects.select_related().get(pk=pk)
-    messages = [[ticket.user, ticket.message]]
-    for message in ticket.supportresponse_set.all():
-        messages.append([message.user, message.message])
-    form = None
-    if request.method == "POST":
-        form = SupportResponseForm(request.POST)
-        if form.is_valid():
-            response = form.save(commit=False)
-            response.user = request.user
-            if request.POST.get("closed"):
-                response.closed = True
-            response.save()
-            messages = [[ticket.user, ticket.message]]
-            for message in ticket.supportresponse_set.all():
-                messages.append([message.user, message.message])
-            if not ticket.closed:
-                form = SupportResponseForm({"ticket": pk})
-        elif not form.is_valid() and request.POST.get("close"):
-            ticket.closed = True
-            ticket.save()
-
+    ticket = get_object_or_404(SupportTicket, pk=pk)
+    if ticket.user != request.user:
+        return HttpResponseForbidden()
     else:
-        if not ticket.closed:
-            form = SupportResponseForm({"ticket":pk})
+        messages = [[ticket.user, ticket.message]]
+        for message in ticket.supportresponse_set.all():
+            messages.append([message.user, message.message])
+        form = None
+        if request.method == "POST":
+            form = SupportResponseForm(request.POST)
+            if form.is_valid():
+                response = form.save(commit=False)
+                response.user = request.user
+                if request.POST.get("closed"):
+                    response.closed = True
+                response.save()
+                messages = [[ticket.user, ticket.message]]
+                for message in ticket.supportresponse_set.all():
+                    messages.append([message.user, message.message])
+                if not ticket.closed:
+                    form = SupportResponseForm({"ticket": pk})
+            elif not form.is_valid() and request.POST.get("close"):
+                ticket.closed = True
+                ticket.save()
+        else:
+            if not ticket.closed:
+                form = SupportResponseForm({"ticket":pk})
 
     return render(request, "support_ticket.html", {"messages": messages,"form":form})

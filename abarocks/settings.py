@@ -10,12 +10,10 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/1.10/ref/settings/
 """
 
-from pathlib import Path
 import os
-import tempfile
 import sys
+from pathlib import Path
 
-import core.context_processors
 from core.utilities import load_secret
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -480,3 +478,6 @@ LOGGING = {
         },
     },
 }
+
+# Allow running tests without needing a real browser (headless mode)
+SELENIUM_HEADLESS = True

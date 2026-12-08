@@ -1,12 +1,11 @@
-from django.db import models
-from django.db.models import Q
 from django.conf import settings
 from django.contrib.contenttypes.models import ContentType
-from django.contrib.sessions.models import Session
+from django.db import models
+from django.db.models import Q
 from django.utils.html import strip_tags
+from django_ckeditor_5.fields import CKEditor5Field
 
 from learn import models as learn
-from django_ckeditor_5.fields import CKEditor5Field
 
 
 class Quiz(models.Model):
@@ -39,7 +38,7 @@ class Quiz(models.Model):
             else:
                 self.number = previous.number + 1
             self.slug = f"{self.course.code}-{self.number}"
-        super(Quiz, self).save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
     def natural_key(self):
         return self.course.code, self.number
@@ -60,7 +59,7 @@ class BaseQuestion(models.Model):
     def save(self, *args, **kwargs):
         if self._state.adding:
             self.type = self.get_type()
-        super(BaseQuestion, self).save(*args, **kwargs)
+        super().save(*args, **kwargs)
 
     def get_type(self):
         return ContentType.objects.get_for_model(self)
@@ -92,12 +91,11 @@ class MultipleChoiceAnswer(models.Model):
         default_related_name = "answers"
         verbose_name = "Multiple Choice Answer"
         db_table_comment = "Table of multiple choice answers"
-        constraints = [
+        constraints = (
             models.UniqueConstraint(
                 fields=["question"], condition=Q(is_correct=True), name="unique_correct"
-            )
-        ]
-        ordering = ["-is_correct", "picked"]
+            ),)
+
 
     def __str__(self):
         return self.text

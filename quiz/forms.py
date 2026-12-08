@@ -14,10 +14,10 @@ class TakeQuizForm(forms.Form):
         choices = None
         if "choices" in kwargs:
             choices = kwargs.pop("choices")
-            super(TakeQuizForm, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
             self.fields["answer"].choices = choices
         else:
-            super(TakeQuizForm, self).__init__(*args, **kwargs)
+            super().__init__(*args, **kwargs)
 
 
 class EditQuizForm(forms.ModelForm):
@@ -39,7 +39,7 @@ class EditQuizForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
-        super(EditQuizForm, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
         if self.instance.slug:
             if self.instance.timed:
                 self.initial["time"] = int(self.instance.time.seconds / 60)
@@ -54,7 +54,7 @@ class EditQuizForm(forms.ModelForm):
             ] = "on input toggle @hidden on #id_time"
 
     def save(self, commit=True):
-        instance = super(EditQuizForm, self).save(commit=False)
+        instance = super().save(commit=False)
         if instance.timed:
             instance.time = datetime.timedelta(
                 minutes=self.cleaned_data["time"].seconds

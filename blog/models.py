@@ -1,7 +1,6 @@
 from django.db import models
 from django.utils import timezone
 from django_ckeditor_5.fields import CKEditor5Field
-
 from taggit.managers import TaggableManager
 
 
@@ -19,7 +18,7 @@ class Category(models.Model):
 
     def save(self, *args, **kwargs):
         self.slug = self.slug.lower()
-        super(Category, self).save()
+        super().save()
 
     def get_category(self):
         return self.category

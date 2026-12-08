@@ -1,7 +1,7 @@
 from django.contrib import admin
-from django.forms import Script
 
 from core.utilities import generate_color_palette
+
 from .forms import EditQuizForm, EditTrueFalseForm
 from .models import *
 
@@ -9,7 +9,7 @@ from .models import *
 # Register your models here.
 @admin.register(Quiz)
 class QuizAdmin(admin.ModelAdmin):
-    exclude = ["slug", "number"]
+    exclude = ("slug", "number")
     form = EditQuizForm
 
 
@@ -19,8 +19,8 @@ class MultipleChoiceAnswerAdmin(admin.StackedInline):
 
 @admin.register(MultipleChoiceQuestion)
 class MultipleChoiceAdmin(admin.ModelAdmin):
-    exclude = ["type"]
-    inlines = [MultipleChoiceAnswerAdmin]
+    exclude = ("type",)
+    inlines = (MultipleChoiceAnswerAdmin,)
     change_form_template = "quiz/admin/change_form.html"
 
     def change_view(self, request, object_id, form_url="", extra_context=None):
@@ -45,12 +45,12 @@ class MultipleChoiceAdmin(admin.ModelAdmin):
 
 
     class Media:
-        js = ["js/chart.js"]
+        js = ("js/chart.js",)
 
 
 @admin.register(TrueFalseQuestion)
 class TrueFalseAdmin(admin.ModelAdmin):
-    exclude = ["type"]
+    exclude = ("type",)
     form = EditTrueFalseForm
     change_form_template = "quiz/admin/change_form.html"
 

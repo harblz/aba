@@ -1,6 +1,6 @@
 import json
 
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.template.response import TemplateResponse
 from django_htmx.http import trigger_client_event
 
@@ -33,7 +33,7 @@ def browse_decks(request):
 
 
 def view_deck(request, slug):
-    deck = Deck.objects.get(slug=slug)
+    deck = get_object_or_404(Deck, slug=slug)
     if request.htmx:
         response = TemplateResponse(
             request, "safmeds/deck_preview.html", context={"deck": deck}
@@ -44,7 +44,7 @@ def view_deck(request, slug):
 
 
 def _play(request, slug):
-    deck = Deck.objects.get(slug=slug)
+    deck = get_object_or_404(Deck, slug=slug)
     data = list(deck.cards.all().values())
     return TemplateResponse(
         request,
@@ -67,7 +67,7 @@ def _results(request, slug):
         "score": score,
     }
     if request.user.is_authenticated:
-        deck = Deck.objects.get(slug=slug)
+        deck = get_object_or_404(Deck, slug=slug)
         Result.objects.create(
             user=request.user,
             deck=deck,

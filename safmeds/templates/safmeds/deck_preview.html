@@ -1,32 +1,39 @@
+{% partialdef card-display %}
+    <div class="container column card-container">
+        <div class="index-card">
+            <div class="index-card-side has-background-text-90 has-text-text-90-invert">
+                <p class="is-size-4">{{ card.back }}</p>
+            </div>
+        </div>
+    </div>
+{% endpartialdef %}
 <div class="modal-card box">
     <header class="modal-card-head has-text-centered">
     <h2 class="modal-card-title mb-0">{{ deck.name }}</h2>
     </header>
     {% if deck.cards.all %}
-        <section class="modal-card-body">
-        <div class="is-mobile" id="deck-list" x-data="{ showButton: false, skipInit: true }">
-        {% for card in deck.cards.all %}
-            {% include "safmeds/single_card.html" with card=card flipped='true' %}
-        {% endfor %}
-        </div>
+        <section class=" modal-card-body is-overflow-y-auto">
+            {% for card in deck.cards.all %}
+                {% partial card-display %}
+            {% endfor %}
         </section>
         <footer class="modal-card-foot is-justify-content-space-evenly">
-        <div class="buttons is-centered">
-            <a class="button is-3 is-medium" @click="$dispatch('reset')">Back</a>
-            <a class="button is-3 is-success is-medium" href="{% url 'safmeds:play-deck' deck.slug %}">Play</a>
-        </div>
+            <div class="buttons is-centered">
+                <a class="button is-3 is-medium" @click="$dispatch('reset')">Back</a>
+                <a class="button is-3 is-success is-medium" href="{% url 'safmeds:play-deck' deck.slug %}">Play</a>
+            </div>
         </footer>
     {% else %}
         <section class="modal-card-body">
-        <div class="block" id="deck-list">
-            <p class="subtitle is-2">This deck is empty</p>
-        </div>
+            <div class="block" id="deck-list">
+                <p class="subtitle is-2">This deck is empty</p>
+            </div>
         </section>
         <footer class="modal-card-foot">
-        <div class="buttons is-centered">
-            <a class="button is-3" disabled>Play</a>
-            <a class="button is-3" @click="$dispatch('reset')">Back</a>
-        </div>
+            <div class="buttons is-centered">
+                <a class="button is-3" disabled>Play</a>
+                <a class="button is-3" @click="$dispatch('reset')">Back</a>
+            </div>
         </footer>
     {% endif %}
 </section>

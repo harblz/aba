@@ -1,9 +1,9 @@
 from allauth.account import forms as allauth
+from django import forms
 from django.contrib.auth.models import User
 from django.forms import ModelForm
-from django import forms
 
-from .models import SupportTicket, SupportResponse
+from .models import SupportResponse, SupportTicket
 
 
 class SignupForm(allauth.SignupForm):

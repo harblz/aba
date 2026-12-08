@@ -1,5 +1,7 @@
 from io import BytesIO
+
 from allauth.mfa.adapter import DefaultMFAAdapter
+
 from core.utilities import make_with_bg
 
 
