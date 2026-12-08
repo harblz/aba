@@ -2,6 +2,7 @@
 {% load static django_htmx %}
 {% block title %}Blog Posts{% endblock %}
 {% block body %}
+{% include "components/_hero.html"  %}
 <section class="section">
     {% include "blog/posts.html" %}
     {% if page_obj.has_next %}

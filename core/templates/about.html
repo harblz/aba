@@ -2,5 +2,5 @@
 {% block title %}About ABA.rocks{% endblock title %}
 {% block body %}
     {% include "components/_hero.html" %}
-    <section class="section">{{ body }}</section>
+    <section class="section"><span class="has-text-centered">{{ body|safe }}</span></section>
 {% endblock body %}

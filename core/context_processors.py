@@ -23,7 +23,7 @@ def page_context(request) -> dict:
         page = Page.objects.get(**lookups)
     except core.models.Page.DoesNotExist:
         return {}
-    context = {"title": page.title, "subtitle": page.subtitle, "blurb": page.blurb}
+    context = {"title": page.title, "subtitle": page.subtitle, "blurb": page.blurb, "body": page.body}
     return context
 
 

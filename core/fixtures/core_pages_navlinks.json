@@ -8,9 +8,9 @@
       "params": "[]",
       "nav": true,
       "title": "Home",
-      "subtitle": null,
-      "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "subtitle": "ABA's #1 Study Resource",
+      "blurb": "Providing study materials and practice exams to aspiring RBTs since 2019!",
+      "body": ""
     }
   },
   {
@@ -22,9 +22,9 @@
       "params": "[]",
       "nav": true,
       "title": "About",
-      "subtitle": null,
-      "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "subtitle": "Mission, Vision, and Staff",
+      "blurb": "Who the heck are we anyway?",
+      "body": "<p>Two people currently staff aba.rocks:<br><br><strong>Alex Raymond</strong></p><p>A BCBA with over a decade working in ABA, Alex started the website in 2019 to provide a resource for aspiring Registered Behavior Technicians (RBTs) to study for the BACB certification exam. Because life is crazy and he's a busy bee, the site became less active as time went on. Regardless, Alex has been hard at work not only figuring out how to improve the site, but also helping build and drive the ABA Workers Union, and the general wave of union support that our industry has seen.&nbsp;</p><p>&nbsp;</p><p><strong>Kyle Jensen</strong></p><p>Originally, Kyle used aba.rocks for the same reason most do, to study for the RBT Exam. An aspiring software developer, he realized his opportunity to contribute when he discovered a bug and realized he has experience in the bones that power the site. While he's less vocally active than Alex and many of the people in the immediate community, Kyle has cemented his place as Alex's go-to minion anytime there are problems that need solving or bugs that need squashing.</p><p>&nbsp;</p><p>Together, Alex and Kyle have revamped aba.rocks into its current form and plan to continue improving it with new subjects, quizzes, and features to continue helping both RBTs and other ABA professionals. Stay tuned for what they have in store!</p><p>&nbsp;</p><p>If you want to get involved and be a part of making aba.rocks... well... rock, you can fill out the form under \"Contact Us,\" and tell us a little about yourself and your ideas to make the site more awesome!</p>"
     }
   },
   {
@@ -38,7 +38,7 @@
       "title": "Log In",
       "subtitle": null,
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
     }
   },
   {
@@ -50,9 +50,9 @@
       "params": "[]",
       "nav": true,
       "title": "Blog",
-      "subtitle": null,
-      "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "subtitle": "News and Opinions",
+      "blurb": "a.k.a. the insane ramblings of an exhausted BCBA",
+      "body": ""
     }
   },
   {
@@ -64,9 +64,9 @@
       "params": "[]",
       "nav": true,
       "title": "Practice Quizzes",
-      "subtitle": "Practice quizzes for RBTs, BCBAs, and BCaBAs",
-      "blurb": "More subjects coming soon!",
-      "body": "<p>&nbsp;</p>"
+      "subtitle": "The aba.rocks Special!",
+      "blurb": "Practice exams for RBTs. Exams for other credentials coming soon!",
+      "body": ""
     }
   },
   {
@@ -79,8 +79,8 @@
       "nav": true,
       "title": "SAFMEDS",
       "subtitle": "Say All Fast Minute Every Day Shuffled",
-      "blurb": "To start, pick a deck!",
-      "body": "<p>&nbsp;</p>"
+      "blurb": "Pick a deck and put your ABA terminology to the test",
+      "body": ""
     }
   },
   {
@@ -91,10 +91,10 @@
       "view": "course-index",
       "params": "[]",
       "nav": true,
-      "title": "All Courses",
-      "subtitle": null,
-      "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "title": "Learning",
+      "subtitle": "No courses here...",
+      "blurb": "yet...",
+      "body": ""
     }
   },
   {
@@ -108,7 +108,7 @@
       "title": "RBT Practices Quizzes",
       "subtitle": "Practice quizzes to help prepare for the BACB exam",
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
     }
   },
   {
@@ -122,7 +122,7 @@
       "title": "BCBA Practice Quizzes",
       "subtitle": "Practice quizzes to help prepare for the BACB exam",
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
     }
   },
   {
@@ -136,7 +136,7 @@
       "title": "BCaBA Practice Quizzes",
       "subtitle": "Practice quizzes to help prepare for the BACB exam",
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
     }
   },
   {
@@ -150,7 +150,7 @@
       "title": "RBT Task List (2nd ed.)",
       "subtitle": "The BACB's task list for Registered Behavior Technicians",
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
     }
   },
   {
@@ -164,7 +164,7 @@
       "title": "BCBA Task List (5th ed.)",
       "subtitle": null,
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
     }
   },
   {
@@ -178,7 +178,21 @@
       "title": "BCaBA Task List (5th ed.)",
       "subtitle": null,
       "blurb": "",
-      "body": "<p>&nbsp;</p>"
+      "body": ""
+    }
+  },
+  {
+    "model": "core.page",
+    "pk": 14,
+    "fields": {
+      "app": null,
+      "view": "contact_us",
+      "params": "[]",
+      "nav": true,
+      "title": "Contact Us",
+      "subtitle": "Questions, Comments, Concerns, or Suggestions?",
+      "blurb": "Reach out or submit a support ticket below and we'll get back to you ASAP",
+      "body": ""
     }
   },
   {
@@ -311,6 +325,128 @@
       "root": true,
       "has_children": false,
       "root_pos": 1
+    }
+  },
+  {
+    "model": "core.navlink",
+    "pk": 15,
+    "fields": {
+      "page": 14,
+      "label": "Contact Us",
+      "root": true,
+      "has_children": false,
+      "root_pos": 7
+    }
+  },
+  {
+    "model": "core.supportticket",
+    "pk": 1,
+    "fields": {
+      "type": "TECH",
+      "user": 5,
+      "message": "test test test",
+      "date": "2026-09-20T20:14:10.188Z",
+      "closed": false
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 1,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T18:57:15.410Z",
+      "message": "test one two three"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 2,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:02:00.769Z",
+      "message": "test one two three"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 3,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:06:39.575Z",
+      "message": "one more"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 4,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:08:19.824Z",
+      "message": "and another"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 5,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:12:46.212Z",
+      "message": "hopefully the last one"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 6,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:14:27.458Z",
+      "message": "aaaaaaaaaaa"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 7,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:15:34.852Z",
+      "message": "fuck"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 8,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-10T19:15:41.213Z",
+      "message": "another one"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 9,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-25T19:51:43.770Z",
+      "message": "I need to know which URL"
+    }
+  },
+  {
+    "model": "core.supportresponse",
+    "pk": 10,
+    "fields": {
+      "ticket": 1,
+      "user": 5,
+      "date": "2026-10-25T20:28:26.324Z",
+      "message": "I'm going crazy I swear"
     }
   }
 ]
