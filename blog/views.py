@@ -22,11 +22,13 @@ def view_post(request, post_id):
 
 
 def posts(request):
-    all_posts = Post.objects.all().order_by("pinned", "-published_date")
-    paginator = Paginator(all_posts, 10)
+    all_posts = Post.objects.all()
+    pinned = [post for post in all_posts if post.pinned]
+    unpinned = [post for post in all_posts if not post.pinned]
+    paginator = Paginator(unpinned, 10)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
     if request.htmx:
-        return TemplateResponse(request, "blog/posts.html", {"page_obj": page_obj})
+        return TemplateResponse(request, "blog/posts.html", {"page_obj": page_obj,"pinned":pinned})
     else:
-        return TemplateResponse(request, "blog/index.html", {"page_obj": page_obj})
+        return TemplateResponse(request, "blog/index.html", {"page_obj": page_obj,"pinned":pinned})

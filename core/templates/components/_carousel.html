@@ -1,0 +1,34 @@
+{% partialdef cards %}
+    <div class="card" x-show="active === {{ post.id }}">
+        <div class="card-content" id="card-{{ post.id }}">
+            <a class="title is-4" href="{% url 'blog:blog-post' post.id %}">{{ post.title }}</a>
+            <br/>
+            <time class="subtitle is-6" datetime="{{ post.created_date }}">{{ post.created_date }}</time>
+            <br/>
+            {% if post.subtitle %}
+                <br/>
+                <p class="subtitle is-5">{{ post.subtitle|safe }}</p>
+            {% endif %}
+            <p>{{ post.text|safe }}</p>
+        </div>
+    </div>
+{% endpartialdef %}
+<section class="section has-text-centered" x-data="{ active: {{ pinned.0.id }} }">
+    <p class="title">Featured Posts</p>
+    <div class="carousel" id="carousel">
+        {% for post in pinned %}
+            {% partial cards %}
+        {% endfor %}
+        <div class="carousel-navigator">
+            <i class="fa-solid fa-angle-left"></i>
+            {% for post in pinned %}
+                    <i class="fa-circle is-clickable"
+                       id="indicator-{{ post.id }}"
+                       :class="active === {{ post.id }} ? 'fa-solid' : 'fa-regular'"
+                       @click="active = {{ post.id }}"
+                    ></i>
+            {% endfor %}
+            <i class="fa-solid fa-angle-right"></i>
+        </div>
+    </div>
+</section>

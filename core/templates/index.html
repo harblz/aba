@@ -6,8 +6,9 @@
 <section class="section">
 {{ body }}
 </section>
-<section class="section">
-    <h3 class="subtitle">Blog Posts</h3>
+{% include "components/_carousel.html" %}
+<section class="section has-text-centered">
+    <h3 class="title">Blog Posts</h3>
     {% include "blog/posts.html" %}
 </section>
 {% endblock body %}

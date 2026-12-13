@@ -3,7 +3,8 @@
 {% block title %}Blog Posts{% endblock %}
 {% block body %}
 {% include "components/_hero.html"  %}
-<section class="section">
+{% include "components/_carousel.html" %}
+<section class="section has-text-centered">
     {% include "blog/posts.html" %}
     {% if page_obj.has_next %}
         <span id="trigger"
