@@ -1,7 +1,6 @@
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.postgres.fields import ArrayField
-from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.urls import reverse
 from django_ckeditor_5.fields import CKEditor5Field
@@ -28,7 +27,6 @@ class Page(models.Model):
         null=True,
         blank=True,
     )
-    nav = models.BooleanField("Include in Navigation?", default=False)
     title = models.CharField(max_length=255, null=True, blank=True)
     subtitle = models.CharField(max_length=255, null=True, blank=True)
     blurb = models.TextField(null=True, blank=True)
@@ -37,18 +35,9 @@ class Page(models.Model):
     class Meta:
         db_table_comment = "Stores data for Page content and Navbar Links"
 
+
     def __str__(self):
         return self.title
-
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        if self.nav:
-            NavLink.objects.update_or_create(page=self, create_defaults={"root": False})
-        elif not self.nav:
-            try:
-                NavLink.objects.get(page=self).delete()
-            except ObjectDoesNotExist:
-                pass
 
     def url_string(self):
         view_string = self.view
@@ -58,14 +47,16 @@ class Page(models.Model):
 
 
 class NavLink(models.Model):
-    page = models.OneToOneField(Page, on_delete=models.CASCADE, unique=True)
-    label = models.CharField(max_length=255, null=True, blank=True)
-    root = models.BooleanField("Is Navigation Root?", default=False)
+    pages = models.ManyToManyField(Page)
+    label = models.CharField(max_length=255, blank=True)
     has_children = models.BooleanField("Has child pages?", default=False)
     root_pos = models.IntegerField(null=True, blank=True)
 
+    class Meta:
+        pass
+
     def __str__(self):
-        return self.page.__str__()
+        return self.label
 
 
 class View(models.Model):

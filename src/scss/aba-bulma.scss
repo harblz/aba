@@ -6,14 +6,18 @@ $brown: #757763;
 $beige-light: #d0d1cd;
 $beige-lighter: #eff0eb;
 $white: #fff;
+$family-primary: '"Nunito", sans-serif';
+$family-secondary: 'Righteous';
 
 // Path to Bulma's sass folder
 @use "../../node_modules/bulma/sass" with (
-    $family-primary: '"Nunito", sans-serif',
-    $family-secondary: 'Finger Paint',
+    $family-primary: $family-primary,
+    $family-secondary: $family-secondary,
     $control-border-width: 2px,
     $input-shadow: none,
     $primary: $orange,
+    $title-family: $family-secondary,
+    $subtitle-family: $family-primary,
     /* $navbar-background-color: $orange,
     $navbar-item-color: #fff, */
     );
@@ -27,13 +31,16 @@ $white: #fff;
 @use "../../node_modules/bulma/sass/utilities/derived-variables" as dv;
 
 // Import the Google Font
-@import url("https://fonts.googleapis.com/css?family=Nunito:400,700");
-@import url('https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Righteous&display=swap');
 
 // Alpine.js `x-cloak`
 [x-cloak] { display: none !important; }
 
 // Custom SCSS
+:root {
+  --bulma-navbar-padding-vertical: 22px;
+}
+
 .is-clickable {
   cursor: pointer;
 }
@@ -104,13 +111,15 @@ $white: #fff;
   }
 }
 
-.navbar {
-  min-height: 5rem;
+.navbar-brand img {
+  width: 9.1rem;
+  height: 3rem;
+  max-height: 3rem;
+}
 
-  .navbar-brand img {
-    max-height: none;
-    max-width: none;
-  }
+
+.navbar-item {
+  font-family: $family-secondary;
 }
 
 .navbar-menu {
@@ -126,14 +135,11 @@ $white: #fff;
     display: inline-flex;
     align-items: center;
     flex-direction: column;
-    width: 25%;
 
     @include mixins.desktop {
       flex-direction: row;
       justify-content: flex-end;
       margin-inline-start: auto;
-      align-items: stretch;
-      width: inherit;
     }
 
   }
@@ -159,14 +165,6 @@ $white: #fff;
     @include mixins.desktop {
       display: none;
     }
-  }
-}
-
-.navbar-dropdown {
-  display: block;
-
-  a.navbar-item {
-    color: var(--bulma-body-color);
   }
 }
 

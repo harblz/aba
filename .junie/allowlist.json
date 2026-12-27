@@ -1,0 +1,13 @@
+{
+  "defaultBehavior": "ask",
+  "rules": {
+    "fileEditing": {
+      "rules": [
+        {
+          "prefix": "./*",
+          "action": "allow"
+        }
+      ]
+    }
+  }
+}

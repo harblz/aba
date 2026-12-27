@@ -23,12 +23,12 @@
     <script type="module" src="{% static 'js/entry.js' %}"></script>
     {% django_htmx_script %}
 
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffb531">
     <link rel="favicon" href="{% static 'img/favicon.ico' %}">
 
     {% block extra-head %}{% endblock extra-head %}
 </head>
-<body :class="$store.responsiveNav.top ? 'has-navbar-fixed-top' : 'has-navbar-fixed-bottom'"
+<body :class="$store.responsiveNav.top ? 'has-spaced-navbar-fixed-top' : 'has-navbar-fixed-bottom'"
       hx-ext="response-targets, alpine-morph, head-support" hx-swap="morph"
       hx-headers="js:...window.processHeaders()"
       >

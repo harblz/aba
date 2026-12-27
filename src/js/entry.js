@@ -17,39 +17,34 @@ Alpine.plugin(collapse);
 window.Alpine = Alpine;
 
 Alpine.store("themeSwitcher", {
-  theme: Alpine.$persist("auto"),
+  theme: Alpine.$persist("dark"),
   init() {
     if (
-      window.matchMedia("(prefers-color-scheme: dark)").matches ||
       window.matchMedia("(prefers-color-scheme: light)").matches
     ) {
-      this.theme = "auto";
+      this.theme = "light";
     } else {
       this.theme = "dark";
     }
   },
   toggle() {
-    if (this.theme === "auto") {
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        this.theme = "light";
-      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-        this.theme = "dark";
-      }
-    } else {
       this.theme = (this.theme === "dark" ? "light" : "dark");
-    }
-  },
+    },
 });
 
 Alpine.store("responsiveNav", {
   show: false,
   top: false,
+  color: false,
   init() {
     this.show = this.top = window.matchMedia("(min-width: 1024px)").matches;
     this.resizeToggle();
   },
-  toggle() {
+  toggleMenu() {
     this.show = !this.show;
+  },
+  toggleColor() {
+    this.color = !this.color;
   },
   resizeToggle() {
     addEventListener("resize", () => {

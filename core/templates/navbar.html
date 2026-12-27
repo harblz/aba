@@ -1,12 +1,13 @@
 {% load static %}
 <nav class="navbar is-spaced" role="navigation" hx-preserve
-     :class="$store.responsiveNav.top? 'is-fixed-top is-primary' : 'is-fixed-bottom'">
+     :class="[$store.responsiveNav.top? 'is-fixed-top' : 'is-fixed-bottom', $store.responsiveNav.color ? 'is-primary' : '']"
+>
     <div class="navbar-brand">
         <a class="navbar-item" href="{% url 'home' %}">
-            <img src="{% static 'img/OldWY.svg' %}" width="180" height="84" alt="ABA.Rocks"/>
+            <img src="{% static 'img/OldWY.svg' %}" width="135" height="63" alt="ABA.Rocks"/>
         </a>
         <a role="button" id="burger" class="navbar-burger" aria-label="menu" data-target="navMenu"
-           @click="$store.responsiveNav.toggle()" x-bind="burger">
+           @click="$store.responsiveNav.toggleMenu()" x-bind="burger">
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
@@ -16,16 +17,43 @@
     <div class="navbar-menu" id="navbar-menu"
          x-show.important="$store.responsiveNav.show">
         <div class="navbar-start">
-            {% for app, links in nav.items %}
-                <a class="navbar-item has-text-text-bold is-size-4 is-tab has-text-weight-bold has-text-white"
-                   href="{% url links.root %}">{{ app }}</a>
+            {% for key,val in nav.items %}
+                {% if key.has_children %}
+                    <div class="navbar-item has-dropdown is-hoverable">
+                        <a class="navbar-link is-size-4 is-tab">{{ key.label }}</a>
+                        <div class="navbar-dropdown">
+                            {% for link in val %}
+                                {% with link.app|add:":"|add:link.view as url%}
+                                    {% if link.params %}
+                                        <a class="navbar-item" href="{% url url link.params %}">{{ link.title }}</a>
+                                    {% else %}
+                                        <a class="navbar-item" href="{% url url %}">{{ link.title }}</a>
+                                    {% endif %}
+                                {% endwith %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% else %}
+                    {% with val.0.app|add:":"|add:val.0.view as url%}
+                        {% if val.0.params %}
+                            <a class="navbar-item is-size-4 is-tab" href="{% url url val.0.params %}">{{ val.0.title }}</a>
+                        {% else %}
+                            <a class="navbar-item is-size-4 is-tab" href="{% url url %}">{{ val.0.title }}</a>
+                        {% endif %}
+                    {% endwith %}
+                {% endif %}
             {% endfor %}
         </div>
         <div class="divider"></div>
         <div class="navbar-end">
-            <div class="navbar-item is-size-4 is-tab" hx-boost="false"
-                 hx-target="#modal-wrapper" hx-select="#contact-section"
-                 hx-swap="beforeend" hx-push-url="false">
+            <div class="navbar-item is-size-4 is-tab">
+                <button class="icon has-text-text-bold is-large"
+                        @click="$store.responsiveNav.toggleColor()"
+                >
+                    <i class="fas fa-brush"></i>
+                </button>
+            </div>
+            <div class="navbar-item is-size-4 is-tab">
                 <a class="icon has-text-text-bold is-large" href="{% url 'contact_us' %}">
                     <i class="fas fa-envelope is-large"></i>
                 </a>

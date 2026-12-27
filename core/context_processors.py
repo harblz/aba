@@ -8,7 +8,6 @@ def page_context(request) -> dict:
     from .models import Page
 
     lookups = {}
-    context = {}
     match = resolve(request.path)
     view = match.url_name
     if app := match.namespace:
@@ -30,28 +29,13 @@ def page_context(request) -> dict:
 def nav_links(request):
     from .models import NavLink
 
-    roots = NavLink.objects.filter(root=True).order_by("root_pos")
-    noroots = NavLink.objects.filter(root=False).order_by(
-        "page__app", "page__view"
-    )
+    links = NavLink.objects.all().order_by("root_pos")
     nav = {}
-    for root in roots:
-        tab = {}
-        view = root.page.url_string()
-        tab["root"] = view
-        """if root.has_children:
-            tab["children"] = {}
-            for link in noroots:
-                if link.page.app == root.page.app:
-                    child = {"view": link.page.url_string()}
-                    if link.page.params:
-                        params = []
-                        for param in link.page.params:
-                            params.append(param)
-                        child["params"] = params
-                    tab["children"][link.label] = child
-                else:
-                    continue"""
-        nav[root.label] = tab
+    for link in links:
+        if link.root_pos == 0 or not link.root_pos:
+            continue
+        nav[link] = []
+        for page in link.pages.all():
+            nav[link].append(page)
     context = {"nav": nav}
     return context
